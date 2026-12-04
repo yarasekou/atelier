@@ -41,8 +41,28 @@ class ClientController extends Controller
         return redirect()->route('clients.index')->with('success', 'Client ajouté avec succès !');
     }
 
-    public function show(Client $client) { }
-    public function edit(Client $client) { }
-    public function update(Request $request, Client $client) { }
-    public function destroy(Client $client) { }
+    public function show(Client $client) {
+        return view('clients.show', compact('client'));
+    }
+    public function edit(Client $client) {
+        return view('clients.edit', compact('client'));
+
+    }
+    public function update(Request $request, Client $client) {
+         $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'email' => 'nullable|email|max:255',
+            'phone' => 'nullable|string|max:20',
+            'address' => 'nullable|string',
+        ]);
+
+        $client->update($validated);
+
+        return redirect()->route('clients.show', $client)->with('success', 'Client modifié avec succès !');
+    }
+    public function destroy(Client $client) {
+        $client->delete();
+
+        return redirect()->route('clients.index')->with('success', 'Client supprimé avec succès !');
+    }
 }
