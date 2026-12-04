@@ -41,7 +41,26 @@ class InterventionController extends Controller
     }
 
     public function show(Intervention $intervention) { }
-    public function edit(Intervention $intervention) { }
-    public function update(Request $request, Intervention $intervention) { }
-    public function destroy(Intervention $intervention) { }
+    public function edit(Intervention $intervention) {
+        // On a besoin de la liste des clients pour le menu déroulant
+        $clients = auth()->user()->clients()->orderBy('name')->get();
+        return view('interventions.edit', compact('intervention', 'clients'));
+    }
+    public function update(Request $request, Intervention $intervention) {
+           $validated = $request->validate([
+            'client_id' => 'required|exists:clients,id',
+            'title' => 'required|string|max:255',
+            'description' => 'nullable|string',
+            'intervention_date' => 'required|date',
+            'status' => 'required|in:en_attente,en_cours,termine',
+        ]);
+
+        $intervention->update($validated);
+
+        return redirect()->route('interventions.index')->with('success', 'Intervention modifiée avec succès !');
+    }
+    public function destroy(Intervention $intervention) {
+        $intervention->delete();
+        return redirect()->route('interventions.index')->with('success', 'Intervention supprimée avec succès !');
+    }
 }

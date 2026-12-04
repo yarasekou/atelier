@@ -28,11 +28,24 @@
                     @else
                         <ul class="space-y-2">
                             @foreach($interventions as $intervention)
-                                <li class="border-b pb-2">
-                                    <strong>{{ $intervention->title }}</strong>
-                                    chez {{ $intervention->client->name }}
-                                    le {{ \Carbon\Carbon::parse($intervention->intervention_date)->format('d/m/Y à H:i') }}
-                                    <span class="text-sm text-gray-500">({{ $intervention->status }})</span>
+                                <li class="border-b pb-2 flex justify-between items-center">
+                                    <div>
+                                        <strong>{{ $intervention->title }}</strong>
+                                        chez {{ $intervention->client->name }}
+                                        le {{ \Carbon\Carbon::parse($intervention->intervention_date)->format('d/m/Y à H:i') }}
+                                        <span class="text-sm text-gray-500">({{ $intervention->status }})</span>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <a href="{{ route('interventions.edit', $intervention) }}"
+                                            class="text-blue-600 hover:underline text-sm">Modifier</a>
+                                        <form action="{{ route('interventions.destroy', $intervention) }}" method="POST"
+                                            onsubmit="return confirm('Supprimer cette intervention ?');">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit"
+                                                class="text-red-600 hover:underline text-sm">Supprimer</button>
+                                        </form>
+                                    </div>
                                 </li>
                             @endforeach
                         </ul>
