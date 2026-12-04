@@ -32,4 +32,8 @@ Route::resource('clients', ClientController::class)->middleware(['auth', 'verifi
 
 Route::resource('interventions', InterventionController::class)->middleware(['auth', 'verified']);
 
+Route::get('/interventions/{intervention}/pdf', [InterventionController::class, 'pdf'])
+    ->middleware(['auth'])
+    ->name('interventions.pdf');
+
 

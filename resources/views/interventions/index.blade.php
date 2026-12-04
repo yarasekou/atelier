@@ -27,8 +27,11 @@
                         <p>Aucune intervention pour le moment.</p>
                     @else
                         <ul class="space-y-2">
+
                             @foreach($interventions as $intervention)
                                 <li class="border-b pb-2 flex justify-between items-center">
+                                    <a href="{{ route('interventions.pdf', $intervention) }}"
+                                        class="text-green-600 hover:underline text-sm">PDF</a>
                                     <div>
                                         <strong>{{ $intervention->title }}</strong>
                                         chez {{ $intervention->client->name }}

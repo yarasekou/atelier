@@ -63,4 +63,16 @@ class InterventionController extends Controller
         $intervention->delete();
         return redirect()->route('interventions.index')->with('success', 'Intervention supprimée avec succès !');
     }
+
+        public function pdf(Intervention $intervention)
+    {
+        // On charge les données du client et de l'artisan pour le PDF
+        $intervention->load('client', 'user');
+
+        // On génère le PDF à partir d'une vue Blade
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('interventions.pdf', compact('intervention'));
+
+        // On télécharge le fichier
+        return $pdf->download('devis-intervention-' . $intervention->id . '.pdf');
+    }
 }
