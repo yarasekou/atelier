@@ -30,8 +30,14 @@ class User extends Authenticatable
         ];
     }
 
-        public function clients()
+    public function clients()
     {
         return $this->hasMany(Client::class);
+    }
+
+    // Un utilisateur peut avoir plusieurs interventions
+    public function interventions()
+    {
+        return $this->hasMany(Intervention::class);
     }
 }

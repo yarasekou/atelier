@@ -21,5 +21,11 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__.'/auth.php';
 
-Route::resource('clients', ClientController::class);
+Route::resource('clients', ClientController::class)->middleware(['auth', 'verified']);
+
+use App\Http\Controllers\InterventionController;
+
+Route::resource('interventions', InterventionController::class)->middleware(['auth', 'verified']);
+
+
 

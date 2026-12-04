@@ -16,4 +16,10 @@ class Client extends Model
     {
         return $this->belongsTo(User::class);
     }
+
+    // Un client peut avoir plusieurs interventions
+    public function interventions()
+    {
+        return $this->hasMany(Intervention::class);
+    }
 }
